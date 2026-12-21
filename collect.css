@@ -1,0 +1,23 @@
+/* Tumble Paws: the corner with keys while playing, and the page with the collected statues (collect.js). */
+#keys{margin-left:auto;height:50px;box-sizing:border-box;padding:0 12px;display:flex;align-items:center;gap:2px}
+#keys:not([hidden])+#restart{margin-left:0!important}
+#keys svg,.flying svg{width:27px;height:30px;fill:none;stroke:#cdb79c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#keys .have,.flying .have{stroke:#e09a12}
+#keys .statue,.flying .statue{stroke:#8a5fc0;stroke-width:2.2}
+#keys.got{animation:got-key .35s ease-out} #keys.no{animation:no-key .4s}
+@keyframes got-key{40%{transform:scale(1.22)}}
+@keyframes no-key{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.flying{position:fixed;left:0;top:0;width:0;height:0;z-index:3;pointer-events:none}
+.flying svg{position:absolute;left:-14px;top:-15px;filter:drop-shadow(0 0 5px #fff3c4)}
+body:not([data-screen=statues]) #statues,body[data-screen=statues] #art,body[data-screen=statues] #game{display:none}
+body[data-screen=statues] #evening{display:block!important}
+#statues{position:fixed;inset:0;z-index:2}
+#statues h2{position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);margin:0;padding:.7vh 5.5vh 1.1vh;font-size:clamp(20px,5.4vh,50px);font-weight:900;line-height:1.1;text-align:center;white-space:nowrap;color:#d23c26;background:linear-gradient(#fffaf0,#ffefd3);border:.9vh solid #e09a55;border-radius:10vh;box-shadow:0 .9vh 0 #b9733a,0 2vh 4vh #3b1f3f66,inset 0 .4vh 0 #fff}
+#statues h2 small{display:block;font-size:.5em;font-weight:800;color:#4a2740;margin-top:.1em}
+#statues-home{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top))}
+#statue-cards{position:absolute;left:max(7vw,env(safe-area-inset-left));right:max(7vw,env(safe-area-inset-right));top:23vh;bottom:7vh;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:3.2vh}
+.statue-card{min-width:0;min-height:0;padding:1vh;border-radius:4vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6vh;font-size:clamp(12px,3vh,26px);line-height:1.15;text-align:center}
+.statue-card img{width:100%;flex:1;min-height:0;object-fit:contain;pointer-events:none}
+.statue-card.none{background:linear-gradient(#e9dedb,#cbbcbc);color:#77636f;box-shadow:0 5px 0 #937f85,0 9px 16px #0005,inset 0 2px 0 #f6efeb}
+.statue-card.none svg{height:52%;fill:#b3a1a9;stroke:none}
+.statue-card.none b{font-size:1.5em;font-weight:900}

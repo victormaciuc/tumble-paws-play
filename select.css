@@ -1,0 +1,59 @@
+/* Tumble Paws: choosing a level: the long road and the 12 chapters. */
+#levels{position:fixed;inset:0;overflow:hidden;background:#6a4c8c}
+body[data-screen=levels] #art,body[data-screen=levels] #game,body:not([data-screen=levels]) #levels{display:none}
+#lv-sky,#lv-sky>div{position:absolute;inset:0}
+#lv-sky{--q:0;--night:0;--dawn:0;background:linear-gradient(#9a72b8 0,#d79ac4 18vh,#ffc2b4 30vh,#ffdcae 44vh)}
+#lv-sky .night{background:linear-gradient(#3a3477 0,#6b5299 20vh,#b57eb0 34vh,#f0b0a8 46vh);opacity:var(--night)}
+#lv-sky .dawn{background:linear-gradient(#8fb4dc 0,#c9c9e4 16vh,#ffd9c6 30vh,#fff0c4 44vh);opacity:var(--dawn)}
+#lv-sky svg{height:100vh;width:400vh;display:block;transform:translateX(calc(var(--q)*-170vh))}
+#lv-sky #lv-stars{opacity:calc(.55 + .45*var(--night) - 1*var(--dawn))}
+#lv-sky #lv-clouds svg{transform:translateX(calc(var(--q)*-200vh))}
+#lv-sky #lv-clouds{opacity:calc(1 - .45*var(--night))}
+#road{position:absolute;inset:0;overflow-x:scroll;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;cursor:grab}
+#road:active{cursor:grabbing}
+#road::-webkit-scrollbar{display:none}
+#land{display:flex;height:100%;width:888.89vh;pointer-events:none}
+#land>*{height:100%;width:20%;flex:none;display:block}
+#pins{position:absolute;left:0;top:0;height:100%;width:888.89vh}
+/* the round buttons: same look as the ones after winning */
+.pin{position:absolute;width:13.5vh;height:13.5vh;margin:0 0 -6vh -6.75vh;padding:0;border:0;border-radius:50%;display:grid;place-items:center;transform:scale(var(--k));color:#4a2740;font-size:6.4vh;font-weight:900;background:linear-gradient(#fffaf0,#ffe6c0);box-shadow:0 1.1vh 0 #c98f66,0 2vh 2.6vh #3b1f3f70,inset 0 .5vh 0 #fff;touch-action:pan-x}
+.pin.now{background:linear-gradient(#f2604a,#d84a30);color:#fffaf0;box-shadow:0 1.3vh 0 #8c2a28,0 2.2vh 3vh #3b1f3f80,inset 0 .5vh 0 #ff9c86;animation:glow 1.6s ease-in-out infinite}
+.pin.off{background:linear-gradient(#e3d8d2,#c3b3b2);color:#77636f;box-shadow:0 1vh 0 #937f85,0 1.8vh 2.4vh #3b1f3f60,inset 0 .4vh 0 #f6efeb}
+.pin.open:active,.pin.now:active{transform:scale(var(--k)) translateY(.8vh);box-shadow:0 .3vh 0 #a06a48,0 .8vh 1.4vh #3b1f3f70,inset 0 .5vh 0 #fff8}
+@keyframes glow{50%{transform:scale(calc(var(--k)*1.07))}}
+.pin svg{width:44%;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.pin b{font-weight:900;line-height:1;margin-top:-.4vh}
+svg.full{fill:currentColor!important;stroke:none!important}
+.pin .stars{position:absolute;left:50%;bottom:93%;transform:translateX(-50%);font-size:5vh;line-height:1;letter-spacing:.02em;color:#ffc42e;-webkit-text-stroke:.9vh #8a4a1c;paint-order:stroke fill;pointer-events:none}
+.pin .stars i{font-style:normal;color:#f4dfc2}
+.pin .here{position:absolute;left:50%;bottom:108%;width:9vh;height:9vh;margin-left:-4.5vh;display:grid;place-items:center;color:#d84a30;background:linear-gradient(#fffaf0,#ffeacb);border-radius:50% 50% 50% 8%;rotate:-45deg;box-shadow:0 .6vh 1.4vh #3b1f3f60;animation:hop 1.1s ease-in-out infinite alternate}
+.pin .here svg{width:62%;rotate:45deg}
+@keyframes hop{to{translate:0 -1.6vh}}
+.no{animation:no .4s!important}
+@keyframes no{25%{translate:-1vh 0}50%{translate:1vh 0}75%{translate:-.6vh 0}}
+.bar-top{position:absolute;top:max(12px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;gap:12px;align-items:flex-start;pointer-events:none;z-index:3}
+.bar-top>*{pointer-events:auto}
+.bar-top h2{position:absolute;left:50%;top:0;transform:translateX(-50%);margin:0;padding:.7vh 5.5vh 1.1vh;text-align:center;white-space:nowrap;font-size:clamp(20px,5.8vh,54px);font-weight:900;line-height:1.05;color:#d23c26;background:linear-gradient(#fffaf0,#ffefd3);border:.9vh solid #e09a55;border-radius:10vh;box-shadow:0 .8vh 0 #b9733a,0 1.8vh 3.5vh #3b1f3f66,inset 0 .4vh 0 #fff;pointer-events:none}
+.bar-top small{display:block;font-size:.5em;font-weight:800;color:#4a2740}
+.bar-top .sum{margin-left:auto;height:50px;padding:0 16px;display:flex;align-items:center;gap:6px;font-size:19px;font-weight:900}
+u{text-decoration:none;color:#f2a316}
+#lv-here{position:absolute;right:max(16px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 66px);z-index:3;width:50px;height:50px;border-radius:50%}
+#lv-here.left{right:auto;left:max(16px,env(safe-area-inset-left))}
+#lv-here.left svg{transform:scaleX(-1)}
+#lv-note{position:absolute;transform:translate(-50%,-100%);padding:8px 16px;font-size:17px;white-space:nowrap;z-index:5;pointer-events:none}
+/* the 12 chapters, over the softly blurred road */
+#levels[data-chapters] #road,#levels[data-chapters] #lv-sky{filter:blur(.8vh)}
+#levels[data-chapters] #lv-here,#levels[data-chapters] #lv-all,#levels[data-chapters] .sum,#levels:not([data-chapters]) #chapters{display:none}
+#chapters{position:absolute;inset:0;z-index:2;display:grid;align-items:center;justify-items:center;padding:calc(max(12px,env(safe-area-inset-top)) + 15vh) max(16px,env(safe-area-inset-right)) 4vh max(16px,env(safe-area-inset-left));box-sizing:border-box;background:#4a274030}
+#chapter-list{display:grid;grid-template-columns:repeat(4,1fr);gap:3.4vh 2.4vh;width:min(100%,168vh)}
+.chapter{display:flex;align-items:center;gap:1.6vh;padding:1.6vh;text-align:left;border-radius:3.6vh;height:22vh;box-sizing:border-box;min-width:0;animation:pop .35s cubic-bezier(.2,1.5,.5,1) backwards}
+.chapter>span:last-child{min-width:0}
+.chapter .sign{flex:none;width:13vh;height:100%;display:grid;place-items:center;border-radius:2.6vh;background:var(--c);color:#fffaf0;box-shadow:inset 0 -.8vh 0 #0002,inset 0 .5vh 0 #fff5}
+.chapter .sign svg{width:72%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chapter small{display:block;font-size:max(11px,2.5vh);opacity:.8}
+.chapter b{display:block;font-size:max(14px,3.6vh);font-weight:900;line-height:1.1;white-space:normal;margin:.2vh 0 .8vh}
+.chapter em{display:flex;align-items:center;gap:.6vh;font-style:normal;font-size:max(12px,2.7vh)}
+.chapter em svg{width:1.15em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chapter.shut{background:linear-gradient(#efe6df,#d6c8c2);box-shadow:0 5px 0 #a08b88,0 9px 16px #0004,inset 0 2px 0 #fff8}
+.chapter.shut .sign{filter:saturate(.35) opacity(.75)}
+@media (prefers-reduced-motion:reduce){.pin,.pin .here,.chapter{animation:none}}

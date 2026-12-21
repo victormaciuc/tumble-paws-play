@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Tumble Paws</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tumble Paws">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4a2740">
+<style>html{background-color:#4a2740}</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="select.css">
+<link rel="stylesheet" href="present.css">
+<link rel="stylesheet" href="collect.css">
+</head>
+<body>
+<svg id="sky" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice"></svg>
+<div id="art"></div>
+<div id="game"></div>
+<div id="front"></div>
+<div id="menu"><button id="star-total" class="warm" aria-label="Your stars and gifts"><u>★</u><span id="all-stars">0</span></button></div>
+<div id="hud">
+  <button id="home" class="warm icon" aria-label="Back to menu"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+  <span id="msg" class="warm"></span>
+  <span id="keys" class="warm" role="img" hidden></span>
+  <button id="restart" class="warm icon" aria-label="Restart level"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg></button>
+  <button id="gear" class="warm icon" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+</div>
+<div id="count" class="warm" hidden><i>★</i><i>★</i><i>★</i><b></b></div>
+<div id="say" role="status"><small id="say-level"></small><b id="say-title"></b><span id="say-text"></span><em><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.6 1.6 0 0 1 3.2 0V10l4.6 1.2a2.4 2.4 0 0 1 1.800 2.600l-.5 4A3.400 3.400 0 0 1 14.700 21h-3a3.400 3.400 0 0 1-2.800-1.500L5.600 14.600a1.500 1.500 0 0 1 2.300-1.900L9 13.800z"/></svg><span id="say-go"></span></em></div>
+<div id="to-bed" hidden aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M3 18v-7M3 15.500h18M21 18v-3.500a3 3 0 0 0-3-3H10v4M6.600 12.800h.01"/></svg></span></div>
+<div id="settings" class="card" hidden><div class="warm" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <h2 id="settings-title">Settings</h2>
+  <button class="warm icon close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p>How do you turn the house?</p>
+  <div id="modes"><button class="warm" data-mode="swipe">Swipe</button><button class="warm" data-mode="tilt">Tilt phone</button></div>
+  <div class="row"><span id="l-music">Music</span><button role="switch" data-sound="music" aria-labelledby="l-music"></button></div>
+  <div class="row"><span id="l-sounds">Sounds <small>The kitten and things that bump</small></span><button role="switch" data-sound="sounds" aria-labelledby="l-sounds"></button></div>
+</div></div>
+<div id="how" class="card" hidden><div class="warm" role="dialog" aria-modal="true" aria-labelledby="how-title">
+  <h2 id="how-title">How to play</h2>
+  <button class="warm icon close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <p>Swipe left or right to turn the house. Swipe harder to spin it further.</p>
+  <p>Everything inside tumbles. Get the kitten into its bed and let it settle.</p>
+  <p>Be quick: a star goes out each time the countdown ends. Stay away from open windows and everything that looks like trouble.</p>
+  <p>A locked door? Find a key first: any key opens any door. And look out for hidden statues!</p>
+</div></div>
+<div id="won">
+  <h2><span role="status">Purrfect!</span><b id="won-stars" role="img"></b><small id="won-time"></small></h2>
+  <div class="trio">
+    <button id="won-again" class="warm round" aria-label="Play this level again"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg></button>
+    <button id="won-home" class="warm round" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+    <button id="won-next" class="round main" aria-label="Next level"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></button>
+  </div>
+</div>
+<div id="levels">
+  <div id="lv-sky"><div class="night"></div><div class="dawn"></div><div id="lv-stars"></div><div id="lv-clouds"></div></div>
+  <div id="road"><div id="land"></div><div id="pins"></div></div>
+  <div id="chapters" role="group" aria-label="Chapters"><div id="chapter-list"></div></div>
+  <div class="bar-top">
+    <button id="lv-home" class="warm icon" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+    <h2><small id="lv-chapter"></small><span id="lv-name"></span></h2>
+    <span class="warm sum" role="img" aria-label="Stars in this chapter"><u>★</u><span id="lv-sum"></span></span>
+    <button id="lv-all" class="warm icon" aria-label="All chapters"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg></button>
+  </div>
+  <button id="lv-here" class="warm icon" aria-label="Go to your next level" hidden><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <span id="lv-note" class="warm" role="status" hidden></span>
+</div>
+<div id="gift" data-step="closed">
+  <h2 role="status"><span id="gift-title"></span><small id="gift-name"></small></h2>
+  <button id="gift-open" aria-label="Open the gift"></button>
+  <div id="gift-choice">
+    <button id="gift-keep" class="warm choose">Keep for later</button>
+    <button id="gift-wear" class="choose">Put it on</button>
+    <button id="gift-next" class="round main" aria-label="Go on"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></svg></button>
+  </div>
+</div>
+<div id="statues">
+  <button id="statues-home" class="warm icon" aria-label="Back to menu"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+  <h2>Collectibles<small id="statues-help"></small></h2>
+  <div id="statue-cards" role="list" aria-label="Your statues"></div>
+</div>
+<div id="gifts">
+  <button id="gifts-home" class="warm icon" aria-label="Back to menu"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+  <h2>Gifts<small id="gifts-help"></small></h2>
+  <span class="warm sum" role="img" aria-label="All your stars"><u>★</u><span id="gifts-sum"></span></span>
+  <div id="gift-cards" role="group" aria-label="Your gifts"></div>
+</div>
+<div id="retry"><div id="retry-art"></div>
+  <button id="retry-home" class="warm icon" aria-label="Back to menu"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+  <h2><span id="retry-title"></span><small id="retry-small"></small></h2>
+  <button id="again" class="go">Try again</button>
+</div>
+<div id="wait"><div class="shade"></div><div class="floor"></div><div class="bar"><div id="fill"></div></div><p id="wait-text" role="status">Loading…</p></div>
+<div id="turn">Turn your phone sideways to play</div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/TTFLoader.js"></script>
+<script src="chapters.js"></script>
+<script src="levels.js"></script>
+<script src="rules.js"></script>
+<script src="house.js"></script>
+<script src="parts.js"></script>
+<script src="road.js"></script>
+<script src="furniture.js"></script>
+<script src="scenery.js"></script>
+<script src="game.js"></script>
+<script src="audio.js"></script>
+<script src="cat.js"></script>
+<script src="select.js"></script>
+<script src="menu.js"></script>
+<script src="gifts.js"></script>
+<script src="present.js"></script>
+<script src="collect.js"></script>
+</body>
+</html>

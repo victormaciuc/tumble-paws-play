@@ -1,0 +1,104 @@
+/* Tumble Paws: how every screen looks. */
+html,body{margin:0;height:100%;overflow:hidden;font-family:Nunito,system-ui,sans-serif;font-weight:800;user-select:none;-webkit-user-select:none;color:#4a2740}
+body{background:linear-gradient(#2e2a5e 0%,#6a4c8c 45%,#d97f8a 75%,#ffc48c 100%)}
+[hidden]{display:none!important}
+#sky,#art,#game,#front,#menu{position:fixed;inset:0;width:100%;height:100%}
+#art{background:#f3d9b8 center bottom/cover no-repeat}
+#game{touch-action:none}
+#game canvas,#front canvas{display:block}
+/* menu: a small blur over the room and the kitten, keeping the title and buttons sharp */
+body[data-screen=menu] #art{filter:blur(.45vh);transform:scale(1.02)}
+body[data-screen=menu] #game{filter:blur(.45vh)}
+body:not([data-screen=play]) #hud,body:not([data-screen=menu]) #menu,body:not([data-screen=menu]):not([data-done]) #front,body[data-screen=play] #art,body:not([data-screen=retry]) #retry{display:none}
+button{font:800 18px Nunito,system-ui,sans-serif;color:#4a2740;cursor:pointer;white-space:nowrap}
+.warm{background:linear-gradient(#fffaf0,#ffeacb);border:0;border-radius:18px;box-shadow:0 5px 0 #c98f66,0 9px 16px #0005,inset 0 2px 0 #fff}
+button.warm:active{transform:translateY(4px);box-shadow:0 1px 0 #c98f66,0 3px 6px #0005,inset 0 2px 0 #fff}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+#hud{position:fixed;top:max(12px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));display:flex;gap:12px;align-items:center;pointer-events:none}
+#hud>*{pointer-events:auto}
+#msg{padding:10px 18px;font-size:16px}
+#hud .icon:nth-of-type(2){margin-left:auto}
+.icon{width:50px;height:50px;padding:0;display:grid;place-items:center}
+.icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hit{position:absolute;background:none;border:0;border-radius:40px;color:transparent;padding:0;touch-action:manipulation}
+.card{position:fixed;inset:0;display:grid;place-items:center;background:#e8c9a0 center/cover no-repeat}
+.card>div{position:relative;width:min(560px,86vw);box-sizing:border-box;max-height:92vh;overflow:auto;padding:22px 28px 26px;border-radius:30px;box-shadow:0 8px 0 #c98f66,0 18px 40px #0007,inset 0 3px 0 #fff;animation:pop .32s cubic-bezier(.2,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.card h2{margin:0 0 14px;font-size:28px;font-weight:900;color:#c2432b}
+.card p{margin:8px 0;font-size:17px;line-height:1.4}
+.card .close{position:absolute;right:18px;top:16px}
+/* level won: the room goes soft, the sleeping kitten stays sharp, chip above and symbol buttons below */
+#game{transition:filter .6s}
+body[data-done] #game{filter:blur(.8vh)}
+body[data-done] #hud,body:not([data-done]) #won{display:none!important}
+#won{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(4vh,env(safe-area-inset-top)) 16px 6vh;pointer-events:none;z-index:2}
+#won>*{pointer-events:auto;animation:pop .45s cubic-bezier(.2,1.5,.5,1) backwards}
+#won h2{margin:0;padding:1.3vh 6vh 1.8vh;font-size:clamp(22px,6.6vh,60px);font-weight:900;line-height:1.1;text-align:center;color:#d23c26;background:linear-gradient(#fffaf0,#ffefd3);border:1.1vh solid #e09a55;border-radius:10vh;box-shadow:0 .9vh 0 #b9733a,0 2vh 4vh #3b1f3f66,inset 0 .4vh 0 #fff}
+#won h2 b{letter-spacing:.08em;color:#f2a316;margin-left:.35em} #won h2 i{font-style:normal;color:#dcc6a8}
+#won h2 small{display:block;font-size:.45em;font-weight:800;color:#4a2740;margin-top:.15em}
+.trio{display:flex;align-items:center;gap:5vh;animation-delay:.15s!important}
+.round{width:15vh;height:15vh;min-width:60px;min-height:60px;border-radius:50%;padding:0;display:grid;place-items:center}
+.round svg{width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.round.main{width:19vh;height:19vh;min-width:74px;min-height:74px;color:#fffaf0;border:0;background:linear-gradient(#f2604a,#d84a30);box-shadow:0 1.1vh 0 #8c2a28,0 2.2vh 4vh #3b1f3f66,inset 0 .5vh 0 #ff9c86}
+.round.main:active{transform:translateY(.8vh);box-shadow:0 .3vh 0 #8c2a28,0 1vh 2vh #3b1f3f66,inset 0 .5vh 0 #ff9c86}
+.round[disabled]{filter:grayscale(.9) opacity(.55);cursor:default}
+/* try again: the picture slightly blurred, with a sharp chip and button in front */
+#retry{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:5vh;overflow:hidden;z-index:2}
+#retry-art{position:absolute;inset:0;background:#c98bb0 center/cover no-repeat;filter:blur(.5vh);transform:scale(1.02)}
+#retry>:not(#retry-art){position:relative}
+#retry h2{margin:0;padding:2.6vh 7vh 3vh;font-size:clamp(26px,9vh,78px);font-weight:900;line-height:1.1;text-align:center;color:#d23c26;background:linear-gradient(#fffaf0,#ffefd3);border:1.4vh solid #e09a55;border-radius:12vh;box-shadow:0 1.1vh 0 #b9733a,0 2.4vh 5vh #3b1f3f66,inset 0 .5vh 0 #fff;animation:pop .4s cubic-bezier(.2,1.5,.5,1)}
+#retry h2 small{display:block;font-size:.46em;font-weight:800;color:#4a2740;margin-top:.35em}
+#retry .go{font-size:clamp(20px,5.6vh,46px);font-weight:900;color:#fffaf0;border:0;border-radius:9vh;padding:2vh 7vh 2.3vh;background:linear-gradient(#f2604a,#d84a30);box-shadow:0 1.2vh 0 #8c2a28,0 2.2vh 4vh #3b1f3f66,inset 0 .5vh 0 #ff9c86}
+#retry .go:active{transform:translateY(.9vh);box-shadow:0 .3vh 0 #8c2a28,0 1vh 2vh #3b1f3f66,inset 0 .5vh 0 #ff9c86}
+#retry-home{position:fixed!important;top:max(12px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left))}
+/* stars that can still be won and the seconds left; star total in the menu */
+#count{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);height:50px;box-sizing:border-box;padding:0 18px;display:flex;align-items:center;gap:3px;font-size:24px;pointer-events:none;z-index:1}
+body:not([data-screen=play]) #count,body[data-done] #count{display:none}
+#count i{font-style:normal;color:#f2a316;transition:color .3s,transform .3s} #count i.out{color:#d9c6ae;transform:scale(.8)}
+#count b{min-width:1.9em;text-align:right;font-weight:900;font-variant-numeric:tabular-nums}
+#count.soon b{color:#d23c26;animation:tick 1s infinite} #count.over b{color:#b9a48f}
+@keyframes tick{0%{transform:scale(1.25)}35%{transform:none}}
+#star-total{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));height:50px;padding:0 18px;display:flex;align-items:center;gap:7px;font-size:21px;font-weight:900}
+/* lost inside the house: the room itself, blurred, instead of the picture of the window */
+body[data-screen=retry]:not([data-why=window]) #retry-art{filter:none;transform:none}
+body[data-screen=retry] #game{filter:blur(.8vh)}
+body[data-screen=retry] #art{display:none}
+/* the message at the start of a level, and the sign that points to a bed out of sight */
+#say{position:fixed;left:max(20px,env(safe-area-inset-left));top:50%;transform:translateY(-50%);width:min(29vw,400px);box-sizing:border-box;padding:2.6vh 3vh 3vh;background:linear-gradient(#fffaf0,#ffefd3);border:1vh solid #e09a55;border-radius:5vh;box-shadow:0 .9vh 0 #b9733a,0 2vh 4vh #3b1f3f66,inset 0 .4vh 0 #fff;pointer-events:none;z-index:1;animation:say .45s cubic-bezier(.2,1.5,.5,1)}
+body:not([data-screen=play]) #say,body:not([data-intro]) #say,body:not([data-screen=play]) #to-bed{display:none}
+#say>*{display:block}
+#say small{font-size:max(13px,2.800vh);font-weight:800}
+#say b{font-size:clamp(19px,5vh,44px);font-weight:900;line-height:1.080;color:#d23c26;margin:.2vh 0 1vh}
+#say span{font-size:clamp(14px,3.200vh,27px);line-height:1.250}
+#say em{display:flex;align-items:center;gap:1vh;font-style:normal;margin-top:1.800vh;color:#c2432b;font-weight:900}
+#say em svg{width:5vh;min-width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:swipe 1.1s ease-in-out infinite alternate}
+[data-intro=tilt] #say em svg{animation:none}
+@keyframes say{from{opacity:0;transform:translateY(-50%) scale(.85)}}
+@keyframes swipe{from{transform:translateX(-.8vh) rotate(-8deg)}to{transform:translateX(1vh) rotate(8deg)}}
+#to-bed{position:fixed;left:0;top:0;width:0;height:0;z-index:1;pointer-events:none}
+#to-bed span{position:absolute;left:-27px;top:-27px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#8a5fc0;background:linear-gradient(#fffaf0,#ffeacb);box-shadow:0 4px 12px #0006}
+#to-bed span::before{content:'';position:absolute;left:50%;top:50%;width:0;height:0;margin:-9px 0 0 -2px;border:9px solid transparent;border-left:14px solid #fff3df;border-right:0;transform:rotate(var(--turn)) translateX(27px);transform-origin:2px 9px}
+#to-bed svg{width:32px;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:10px;font-size:17px}
+.row small{display:block;font-size:13px;font-weight:700;opacity:.8}
+[role=switch]{flex:none;width:66px;height:36px;border:0;border-radius:18px;background:#cdb8a4;box-shadow:inset 0 3px 5px #0004;position:relative;transition:background .2s}
+[role=switch]::after{content:'';position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fffaf0;box-shadow:0 2px 4px #0005;transition:left .2s}
+[role=switch][aria-checked=true]{background:#c2432b}
+[role=switch][aria-checked=true]::after{left:34px}
+[role=switch]:focus-visible{outline-color:#4a2740}
+#modes{display:flex;gap:12px;margin-top:10px}
+#modes button{flex:1;padding:14px}
+#modes button.on{background:#c2432b;color:#fff;box-shadow:0 5px 0 #7f2a24,inset 0 2px 0 #f08a70}
+#wait,#turn{position:fixed;inset:0;display:grid;place-items:center;font-size:24px;text-align:center;padding:24px;box-sizing:border-box}
+#wait{align-content:center;gap:2.5vh;background:radial-gradient(circle at 50% 40%,#fff3d6 0,#ffe0ae 24vh,#f0b27a 46vh,#b96a58 90vh);transition:opacity .45s,visibility .45s;z-index:5}
+body[data-screen] #wait{opacity:0;visibility:hidden}
+.shade{width:46vh;height:46vh;background:url(art/cat-shadow.png) 0 0/1000% 600%;opacity:.86;animation:turn-x .25s steps(10) infinite,turn-y 2.5s steps(6) infinite}
+@keyframes turn-x{from{background-position-x:0}to{background-position-x:111.111%}}
+@keyframes turn-y{from{background-position-y:0}to{background-position-y:120%}}
+.shade+.floor{width:34vh;height:4vh;margin-top:-9.5vh;border-radius:50%;background:radial-gradient(closest-side,#5a1f1899,transparent)}
+.bar{width:min(420px,60vw);height:22px;padding:5px;border-radius:20px;background:#fff8ea;box-shadow:0 5px 0 #c98f66,0 9px 16px #0004}
+#fill{height:100%;border-radius:20px;background:linear-gradient(#f5705a,#d23c26);box-shadow:inset 0 3px 0 #ffb3a0;transform:scaleX(0);transform-origin:left;transition:transform .35s ease-out}
+#wait p{margin:0;font-size:22px}
+#turn{display:none;z-index:6;background:#4a2740;color:#fff4e0}
+@media (orientation:portrait){#turn{display:grid}}
+@media (prefers-reduced-motion:reduce){.card>div,.shade{animation:none}}

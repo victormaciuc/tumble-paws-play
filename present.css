@@ -1,0 +1,33 @@
+/* Tumble Paws: the gift screen and the page with all gifts (present.js). Behind both: the evening sky of scenery.js. */
+body:not([data-screen=gift]) #gift,body:not([data-screen=gifts]) #gifts,body[data-screen=gift] #art,body[data-screen=gift] #game,body[data-screen=gifts] #art,body[data-screen=gifts] #game{display:none}
+body[data-screen=gift] #evening,body[data-screen=gifts] #evening,body[data-screen=gift] #front,body[data-screen=gifts] #front{display:block!important}
+#gift,#gifts{position:fixed;inset:0;z-index:2}
+#gift{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:max(4vh,env(safe-area-inset-top)) 16px 6vh;pointer-events:none}
+#gift>*{pointer-events:auto}
+#gift h2,#gifts h2{margin:0;padding:1.3vh 6vh 1.8vh;font-size:clamp(20px,6.2vh,56px);font-weight:900;line-height:1.1;text-align:center;white-space:nowrap;color:#d23c26;background:linear-gradient(#fffaf0,#ffefd3);border:1.1vh solid #e09a55;border-radius:10vh;box-shadow:0 .9vh 0 #b9733a,0 2vh 4vh #3b1f3f66,inset 0 .4vh 0 #fff}
+#gift h2{animation:pop .45s cubic-bezier(.2,1.5,.5,1)}
+#gift h2 small,#gifts h2 small{display:block;font-size:.5em;font-weight:800;color:#4a2740;margin-top:.1em}
+#gift-open{position:absolute;left:50%;top:26%;width:min(80vh,70vw);height:52%;transform:translateX(-35%);background:none;border:0;border-radius:6vh;touch-action:manipulation}
+#gift:not([data-step=closed]) #gift-open{display:none}
+#gift-choice{display:flex;align-items:center;gap:4vh;min-height:15vh}
+#gift-choice button{animation:pop .4s cubic-bezier(.2,1.5,.5,1)}
+#gift:not([data-step=open]) .choose,#gift:not([data-step=worn]) #gift-next{display:none}
+#gift .choose{font-size:clamp(17px,4.8vh,42px);font-weight:900;border-radius:9vh;padding:1.9vh 5.5vh 2.2vh}
+#gift-wear{color:#fffaf0;border:0;background:linear-gradient(#f2604a,#d84a30);box-shadow:0 1.1vh 0 #8c2a28,0 2.2vh 4vh #3b1f3f66,inset 0 .5vh 0 #ff9c86}
+#gift-wear:active{transform:translateY(.8vh);box-shadow:0 .3vh 0 #8c2a28,0 1vh 2vh #3b1f3f66,inset 0 .5vh 0 #ff9c86}
+#gift-next{width:15vh;height:15vh}
+#gifts h2{position:absolute;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);padding:.7vh 5.5vh 1.1vh;font-size:clamp(20px,5.4vh,50px);border-width:.9vh}
+#gifts-home{position:absolute;left:max(16px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top))}
+#gifts .sum{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));height:50px;padding:0 16px;display:flex;align-items:center;gap:6px;font-size:19px;font-weight:900}
+#gift-cards{position:absolute;right:max(3vw,env(safe-area-inset-right));top:21vh;bottom:6vh;width:56vw;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:3vh}
+.gift-card{position:relative;min-width:0;min-height:0;padding:1vh 1vh 1.6vh;border-radius:4vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8vh;white-space:normal;font-size:clamp(12px,2.9vh,26px);line-height:1.12;touch-action:manipulation}
+.gift-card img{width:100%;flex:1;min-height:0;object-fit:contain;pointer-events:none}
+.gift-card span{min-height:2.24em;display:grid;place-content:center;grid-auto-flow:column;gap:.25em}
+.gift-card svg{width:9vh;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.gift-card.shut{background:linear-gradient(#e9dedb,#cbbcbc);color:#77636f;box-shadow:0 5px 0 #937f85,0 9px 16px #0005,inset 0 2px 0 #f6efeb}
+.gift-card.shut span{font-size:1.35em;font-weight:900;min-height:0}
+.gift-card.on{background:linear-gradient(#fff3d0,#ffd98f);box-shadow:0 5px 0 #b9733a,0 9px 16px #0005,inset 0 0 0 .7vh #e8853a}
+.gift-card.ready{animation:glow-gift 1.4s ease-in-out infinite;color:#c2432b}
+@keyframes glow-gift{50%{transform:scale(1.04)}}
+.gift-card .tick{position:absolute;right:1.6vh;top:1.6vh;width:5vh;padding:.8vh;box-sizing:border-box;color:#fffaf0;stroke-width:4;background:#d84a30;border-radius:50%}
+#star-total{cursor:pointer}
